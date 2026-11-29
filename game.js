@@ -9,7 +9,7 @@ const DR = (x, go, lbl, c = 0x6b3f1d) => ({ x, y: 14, w: 24, h: 26, e: "", n: lb
 const BACK = (e = "🚪") => O(148, 212, 24, 20, e, "Way back to the hub", null, 0x6b3f1d, { go: "hub" });
 
 const ROOMS = {
-  hub: { name: "Hub", f1: 0x6f7fa8, f2: 0x667699, w: 0x3d4663, wd: 0x262c40,
+  hub: { name: "Hub", sign: "VYOMESH'S SPACE", f1: 0x6f7fa8, f2: 0x667699, w: 0x3d4663, wd: 0x262c40,
     intro: ["Well, you made it.", "There's not much to see in this room.", "Unless you count four suspiciously important doors.",
       "WASD or arrows to walk. ENTER to poke things. Press M if you'd rather skip the adventure."],
     o: [DR(36, "lab", "LAB", 0x2f6f7a), DR(116, "archive", "ARCHIVE", 0x8a3f4a), DR(196, "den", "THE DEN", 0xc27a3a), DR(276, "garden", "OUTSIDE", 0x2f4a8a),
@@ -133,6 +133,10 @@ class Room extends Phaser.Scene {
     g.fillStyle(R.w).fillRect(0, 0, 320, 40).fillRect(0, 0, 8, 240).fillRect(312, 0, 8, 240).fillRect(0, 232, 320, 8);
     g.fillStyle(R.wd).fillRect(0, 36, 320, 4);
     if (R.sky) { for (let i = 0; i < 45; i++) g.fillStyle(0xffffff).fillRect((i * 53) % 296 + 12, (i * 29) % 32 + 2, 1, 1); g.fillStyle(0xf4e8b0).fillCircle(284, 18, 9).fillStyle(0x0b1030).fillCircle(288, 15, 8); }
+    if (R.sign) { // welcome rug with floor text
+      g.fillStyle(0x2a2f4a).fillRect(78, 66, 164, 30).fillStyle(0x8a4a5a).fillRect(80, 68, 160, 26).lineStyle(1, 0xf3e9d2, .8).strokeRect(84.5, 72.5, 151, 17);
+      this.add.text(160, 81, R.sign, { fontFamily: '"Press Start 2P"', fontSize: "8px", color: "#f3e9d2" }).setOrigin(.5);
+    }
     this.solids = [[0, 0, 320, 40], [0, 0, 8, 240], [312, 0, 8, 240], [0, 232, 320, 8]];
     const font = { fontFamily: '"Press Start 2P"', fontSize: "8px", color: "#f3e9d2" };
     for (const o of R.o) {
