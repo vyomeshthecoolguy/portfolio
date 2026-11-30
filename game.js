@@ -1,6 +1,6 @@
 /* ============ CONTENT (edit text/links here) ============ */
 const GH = "https://github.com/vyomeshthecoolguy";
-const LINKEDIN = "https://www.linkedin.com/in/your-profile"; // <- replace me
+const LINKEDIN = "https://www.linkedin.com/in/vyomesh-b-16352b342/"; // <- replace me
 const $ = id => document.getElementById(id);
 const L = (t, u) => [t, u]; // a line with a link (press L)
 // O(x,y,w,h,emoji,name,lines,color,extras)
